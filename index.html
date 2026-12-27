@@ -5,12 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#09132c">
 <title>雪夜劈柴</title>
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=15">
 </head>
 <body>
-<main id="game" aria-label="雪夜劈柴小游戏">
+<main id="game" aria-label="雪夜劈柴小游戏" class="loading">
 <canvas id="field" aria-label="轻点画面或按空格挥斧，长按连续劈柴"></canvas>
 <div id="ambience"></div>
+<div id="openingTools" role="group" aria-label="开场动画。木屋的火将熄了，他从梦中冻醒，走进雪地去劈柴。">
+ <button id="introAudio" type="button">轻点听声音</button>
+ <button id="skipIntro" type="button" title="空格或 Esc 跳过">跳过<svg viewBox="0 0 14 10" aria-hidden="true"><path d="M0 0v10l6-5zm7 0v10l6-5z"/></svg></button>
+</div>
 <canvas width="133" height="24" id="mark" aria-label="雪夜劈柴"></canvas>
 <div id="woodName" aria-live="polite"></div>
 <div id="count" role="status" aria-label="当前柴架">
@@ -50,8 +54,9 @@
 <div class="prefs"><label><input type="checkbox" id="musicPref">背景音乐</label><label><input type="checkbox" id="fxPref">劈柴音效</label></div>
 <small>两项都关闭，单听落雪和柴火声</small><br>
 <button id="resume">继续劈柴</button>
+<button id="replayIntro" type="button">重看开场</button>
 </dialog>
 </main>
-<script defer src="./game.js"></script>
+<script defer src="./game.js?v=15"></script>
 </body>
 </html>

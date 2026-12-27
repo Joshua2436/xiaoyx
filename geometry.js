@@ -1094,7 +1094,17 @@ function bake(piece,i,transfer){
  transfer.push(pixels.buffer,depth.buffer);
  return {pixels,depth}
 }
-self.onmessage=({data:{id,timber,parts,plan}})=>{
+// While the current log is still on the block, prepare one replacement.
+// Functions aren't transferable. Recreate the small grain field from the index.
+function prepareNext(index){
+ const log=makeTimber(index),p=placeSection(slab(log,-log.w,log.w,1),0);
+ const pixels=new Uint32Array(woodPixels),depth=new Float32Array(woodPixels);
+ rasterize(p,{pixels,depth,strand:new Float32Array(9)});
+ const {grain,...next}=log;
+ self.postMessage({next,pixels,depth},[pixels.buffer,depth.buffer,log.source.data.buffer,log.rear.data.buffer,log.foot.data.buffer])
+}
+self.onmessage=({data:{id,timber,parts,plan,nextIndex}})=>{
+ if(nextIndex!=null){prepareNext(nextIndex);return}
  const log={...timber,grain:woodGrain(timber.index,timber.kind)};
  for(const p of parts){p.log=log;p.mesh=buildSection(p)}
  prepareBodies(parts,plan);

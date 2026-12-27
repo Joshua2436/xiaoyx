@@ -76,6 +76,15 @@ dialog p{margin:0;color:#d0e1f6;font-size:15px;line-height:2}
 #music[aria-pressed=true]{color:#ffde92}
 #music[aria-pressed=true] .slash{display:none}
 #music[aria-pressed=false]{color:#bed1e5}
+#openingTools{display:none}
+#game.loading{visibility:hidden}
+.opening #openingTools{position:absolute;display:flex;justify-content:space-between;inset:auto var(--pad) max(calc(env(safe-area-inset-bottom) + 12px),4vh);align-items:center}
+#openingTools button{display:flex;align-items:center;gap:.55em;pointer-events:auto;background:#0a122ca3;color:#ffefce;font-size:clamp(13px,1.85vh,19px);letter-spacing:.12em;border-radius:6px;min-height:42px;padding:.54em 1em;border-color:#e2ceaa5e}
+#openingTools button:hover{background:#182844dd}
+#openingTools svg{width:1.06em;color:#ffd593}
+#game.opening>*:not(#field,#ambience,#openingTools){visibility:hidden}
+#replayIntro{padding:.7em 1em;margin-left:.65em;border-radius:6px}
+@media(max-width:350px){#resume,#replayIntro{font-size:14px;padding:.65em 1em}}
 .prefs{margin-top:1em;display:flex;gap:1.45em;justify-content:center;font-size:16px}
 .prefs label{display:flex;gap:.4em;align-items:center;cursor:pointer;min-height:36px}
 .prefs input{margin:0;width:18px;height:18px;accent-color:#ffcb7b}
