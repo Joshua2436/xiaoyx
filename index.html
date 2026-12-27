@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#09132c">
 <title>雪夜劈柴</title>
-<link rel="stylesheet" href="./style.css?v=15">
+<link rel="stylesheet" href="./style.css?v=17">
 </head>
 <body>
 <main id="game" aria-label="雪夜劈柴小游戏" class="loading">
@@ -34,6 +34,7 @@
 <div><div id="scoreline"><span id="amount">0</span><span id="divider">/</span><span id="target">24</span></div><div id="meter"><div id="fill"></div></div></div>
 <div id="gain" aria-hidden="true"></div>
 </div>
+<button id="journal" type="button" title="查看星册 (J)" aria-haspopup="dialog"><span>星册</span><canvas id="pips" width="59" height="11"></canvas></button>
 <nav aria-label="游戏设置">
  <button id="vibrate" hidden aria-label="开启振动" aria-pressed="false"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 2h12v20H6zm2 3v13h8V5zm3 14v1h2v-1z"/><path class="buzz" d="M3 6h2v12H3zM0 9h2v6H0zm19-3h2v12h-2zm3 3h2v6h-2z"/></svg></button>
  <button id="music" aria-label="关闭背景音乐" aria-pressed="true" title="关闭背景音乐 (B)">
@@ -47,16 +48,47 @@
 </nav>
 <div id="hint"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 1h8v2h2v2h1v10h-1v2h-2v2H6v-2H4v-2H3V5h1V3h2zm0 3v2H5v8h1v2h2v1h4v-1h2v-2h1V6h-1V4h-2V3H8v1z" fill-rule="evenodd"/><path fill="#ffcd77" d="M9 5h2v5H9z"/></svg><span id="tip">轻点劈柴</span><i></i><b id="helpHold">长按连劈</b><button type="button" id="collect" hidden>收柴换木</button></div>
 <div id="yardCount"></div>
+<div id="places">
+ <button type="button" id="house" title="进屋或回到院子 (H)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 9h2V7h2V5h2V3h2V2h2v1h2v2h2V3h2v6h2v2h-3v7H4v-7H1Z" fill="#ffd591"/><path d="M6 10h8v6h-2v-5H8v5H6Z" fill="#704532"/><path d="M1 9h2V7h2V5h2V3h2V2h2v1h2v2h2v2h2v2h2v2h-3V9h-2V7h-2V5H8v2H6v2H4v2H1Z" fill="#f3fbff"/></svg><span>进屋</span></button>
+ <button type="button" id="listen" title="听雪或回到木墩 (N)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M9 2h3v2h-2v2H8v5h2v2h2v1h5v-2h2v3h-2v2h-3v1H7v-1H5v-2H3v-3H2V7h2V5h2V3h3Z" fill="#ffe2a1"/><path d="M15 2h1v2h2v1h-2v2h-1V5h-2V4h2z"/></svg><span>听雪</span></button>
+ <button id="skipTrip" type="button" title="空格或 Esc 跳过">跳过</button>
+ <button type="button" id="mapBtn" aria-expanded="false" aria-controls="map">去哪里</button>
+</div>
+<div id="map" hidden role="group" aria-label="走过去并互动">
+ <button data-site="tea">喝热茶</button><button data-site="book">翻星图</button>
+ <button data-site="cat">摸摸猫</button><button data-site="warm">烤烤火</button>
+ <button data-site="wood">添把柴</button><button data-site="nap">睡一觉</button><button data-site="door">去院子</button>
+</div>
+<div id="indoor">
+ <div id="stick" role="group" aria-label="拖动摇杆行走"><i></i></div>
+ <div id="moveHelp"><kbd>W A S D</kbd> 移动<span>也可点想去的地方</span></div>
+ <button type="button" id="act"><kbd>E</kbd><span>烤烤火</span></button>
+</div>
+<div id="hushTip">手指划过雪地，留下一笔</div>
+<div id="veil"></div>
 <div id="toast" role="status"></div>
+<dialog id="album" aria-labelledby="albumTitle">
+ <header><h2 id="albumTitle">雪夜星册</h2><span id="skyCount"></span><button id="closeAlbum" aria-label="合上星册">×</button></header>
+ <div id="nightView"><canvas id="skyCard" width="320" height="96"></canvas><strong id="skyName"></strong></div>
+ <div id="swatches" role="group" aria-label="选择夜空"></div>
+ <p id="nextSky"></p>
+ <div class="register"><strong>炉边晚餐</strong><span id="dishCount"></span></div>
+ <div id="meals"></div>
+ <div class="register"><strong>雪地来客</strong><span id="friendCount"></span></div>
+ <div id="pets"></div>
+ <p id="clue">劈完星纹木，篝火会烤出晚餐。<br>轻点雪地里的小动物，把它记在这里。</p>
+ <button type="button" id="shutBook">合上星册</button>
+</dialog>
 <dialog id="rest" aria-labelledby="restTitle">
 <h2 id="restTitle">歇一会儿</h2><div id="total"></div>
-<p>点边缘削薄片，轻点中间劈开<br>木块还立着，就能继续劈细<br>榆木疙瘩卡斧时，顺着裂缝补劈<br>长按或按住空格连续重劈</p>
-<div class="prefs"><label><input type="checkbox" id="musicPref">背景音乐</label><label><input type="checkbox" id="fxPref">劈柴音效</label></div>
+<p id="how">点边缘削薄片，轻点中间劈开<br>木块还立着，就能继续劈细<br>榆木疙瘩卡斧时，顺着裂缝补劈<br>长按或按住空格连续重劈<br>劈中年轮金星，攒 6 颗星火换夜空<br>轻点小动物、篝火或月亮试试</p>
+<div class="prefs"><label><input type="checkbox" id="musicPref">背景音乐</label><label><input type="checkbox" id="fxPref">互动音效</label></div>
 <small>两项都关闭，单听落雪和柴火声</small><br>
+<button type="button" id="viewBook">打开星册</button><br>
 <button id="resume">继续劈柴</button>
 <button id="replayIntro" type="button">重看开场</button>
 </dialog>
 </main>
-<script defer src="./game.js?v=15"></script>
+<script defer src="./game.js?v=17"></script>
 </body>
 </html>

@@ -967,8 +967,12 @@ function rasterize(p,layer){
   out[j+1]=centre+scale*(along*s+c*y+k*Z);
   out[j+2]=Z
  }
+ // Bound the outline pass to the projected mesh plus its one-pixel border.
+ let x0=timberSize,y0=timberSize,x1=0,y1=0;
  for(let i=0;i<xyz.length;i+=5){
   project(xyz,i,screen,i);
+  x0=min(x0,screen[i]);x1=max(x1,screen[i]);
+  y0=min(y0,screen[i+1]);y1=max(y1,screen[i+1]);
  }
  for(const {start,cols,rows,texture,shade,winding} of patches){
   const stride=(cols+1)*5;
@@ -981,8 +985,10 @@ function rasterize(p,layer){
   }
  }
  // A one-pixel contour preserves the silhouette against the snow.
- for(let j=1;j<timberSize-1;j++){
-  for(let i=1,idx=j*timberSize+1;i<timberSize-1;i++,idx++){
+ const left=max(1,I(x0)-1),right=min(timberSize-2,Math.ceil(x1)+1);
+ const bottom=min(timberSize-2,Math.ceil(y1)+1);
+ for(let j=max(1,I(y0)-1);j<=bottom;j++){
+  for(let i=left,idx=j*timberSize+left;i<=right;i++,idx++){
    if(depth[idx]>-999)continue;
    if(depth[idx-1]>-999||depth[idx+1]>-999||depth[idx+timberSize]>-999||depth[idx-timberSize]>-999)
     pixels[idx]=0xff393642
@@ -1065,14 +1071,16 @@ function clipBlade(g,path,pitch){
  const norm=vx*vx+vy*vy,radius=11*sqrt(norm);
  g.beginPath();g.rect(-2048,-2048,4096,4096);
  for(let j=0;j<toolSize;j++){
-  const y=(top+j-Y)*pitch;
+  const y=(top+j-Y)*pitch,head=path.z+max(11,23-y*.56);
   let start=-1;
   for(let i=0;i<=toolSize;i++){
-   if(i<toolSize&&bladeDepth[j*toolSize+i]<=path.z+11&&start<0)continue;
+   if(i<toolSize&&bladeDepth[j*toolSize+i]<=head&&start<0)continue;
    const x=left+i-X;
    const along=(x*vx+y*vy)/norm;
-   const shaft=along>8&&abs(x*vy-y*vx)<radius;
-   const front=path.z+(shaft?max(11,along*vz+5):11);
+   const shaft=along>0&&abs(x*vy-y*vx)<radius;
+   // The poll and haft are nearer than the embedded bit. A single depth
+   // for the entire head shears off the eye as it passes the front bark.
+   const front=shaft?max(head,path.z+along*vz+8):head;
    const covered=i<toolSize&&bladeDepth[j*toolSize+i]>front;
    if(covered&&start<0)start=i;
    if(!covered&&start>=0){g.rect(left+start,top+j,i-start,1);start=-1}

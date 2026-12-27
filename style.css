@@ -93,3 +93,107 @@ dialog small{color:#bdd1ed;font-size:14px}
 @media(max-width:680px) and (min-aspect-ratio:4/5){#mark{width:27vw}nav{gap:4px;--size:30px}}
 @media(max-width:520px) and (min-aspect-ratio:4/5){#mark{display:none}#woodName{top:16vh}}
 @media(max-height:520px){.prefs{margin-top:4px}dialog{max-height:96vh}}
+
+/* The two outdoor actions share the wood label's row on a phone. */
+:root{--safeLeft:max(var(--pad),env(safe-area-inset-left));--safeRight:max(var(--pad),env(safe-area-inset-right));--foot:max(calc(12px + env(safe-area-inset-bottom)),4.1vh)}
+#count{left:var(--safeLeft)}nav{right:var(--safeRight)}
+#places,#map,#indoor,#hushTip{position:absolute;font-size:clamp(14px,1.96vh,19px)}
+#places{left:var(--safeLeft);bottom:var(--foot);display:flex;gap:9px}
+#places button,#map button,#indoor button{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:.43em;min-height:43px;padding:.52em .88em;letter-spacing:.07em;border-radius:8px;font-weight:600}
+#places svg{width:1.32em}
+#game:not(.inside) #mapBtn,#game:not(.inside) #indoor,#game.inside :is(#listen,#vibrate),#map[hidden],#game:not(.listening) #hushTip{display:none}
+#game:is(.inside,.listening) :is(#count,#mark,#hint,#woodName,#yardCount){display:none}
+#game:is(.inside,.listening) #places{top:var(--top);bottom:auto;align-items:center;min-height:var(--size)}
+#game.inside button:not(#resume,#act,#replayIntro){background-color:#331f2cdc;border-color:#fbcf955e;color:#fff1d6;box-shadow:inset 0 -3px #1d102977,0 2px 4px #220a1433}
+#game.inside button:hover:not(#resume,#act){background-color:#693935}
+#game.inside #music[aria-pressed=true]{color:#ffce7b}
+#game.inside #ambience{background:linear-gradient(#170a2285,transparent 18%,transparent 75%,#1f0c1e98),radial-gradient(ellipse at 50% 47%,transparent 50%,#11091f66 100%)}
+#map{top:calc(var(--top) + max(45px,var(--size)) + 8px);left:var(--safeLeft);display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#211526ee;padding:6px;border:1px solid #ffd29a69;border-radius:12px;z-index:2}
+#indoor{inset:auto var(--safeRight) var(--foot) var(--safeLeft);display:flex;justify-content:space-between;align-items:center;color:#ffebc7}
+#moveHelp{display:flex;align-items:center;gap:.6em;text-shadow:0 2px 4px #09051a}
+#moveHelp span{font-size:.91em;color:#ffe1bdba}
+kbd{font:600 .96em Consolas,monospace;letter-spacing:.07em;padding:.25em .45em;border-radius:5px;background:#351f31cd;border:1px solid #e7b28975;color:#ffe3af}
+#act{min-width:7em;min-height:49px!important;background:#ffce85;color:#452212;box-shadow:inset 0 -4px #be6938,0 4px 6px #10041266;border-color:#ffe2a3;font-size:1.15em}
+#act kbd{padding:.09em .33em;background:#78412a;color:#ffecbb}
+#act:hover{background:#ffe0a1}
+#stick{display:none;pointer-events:auto;position:relative;align-items:center;justify-content:center;width:clamp(94px,28vw,138px);aspect-ratio:1;touch-action:none;border-radius:50%;border:2px solid #ffcc9266;background:radial-gradient(#ffc78429 20%,#2613228c 70%);box-shadow:inset 0 0 0 6px #1c0f202d,0 2px 6px #0d05193d}
+#stick:before,#stick:after{content:"";position:absolute;inset:7% 48%;background:linear-gradient(#ffda9a 0 6%,transparent 6% 94%,#ffda9a 94%);opacity:.8}
+#stick:after{transform:rotate(90deg)}
+#stick i{width:46%;aspect-ratio:1;background:#ffc776e0;border:2px solid #ffe3ac;box-shadow:inset 0 -5px #903c2988,0 3px 7px #20091888;border-radius:50%;pointer-events:none}
+#hushTip{left:50%;bottom:var(--foot);transform:translateX(-50%);white-space:nowrap;color:#f0f6ff;text-shadow:0 1px 5px #081127;letter-spacing:.08em;animation:quietText 6s both}
+@keyframes quietText{0%,100%{opacity:0}12%,70%{opacity:1}}
+#veil{position:absolute;inset:0;opacity:0;background:#0d1328;z-index:3}
+#yardCount{left:50%;bottom:5vh;transform:translateX(-50%);white-space:nowrap}
+#rest,#rest *{touch-action:pan-y}
+@media(any-pointer:coarse),(max-width:600px){
+ #stick{display:flex}#moveHelp,#act kbd{display:none}
+ #act{font-size:16px;min-width:6em}#indoor{align-items:flex-end}
+ #indoor #act{margin-bottom:10px}
+}
+@media(max-width:900px) and (min-aspect-ratio:4/5){
+ #places{gap:5px}#places button{padding:.45em .63em}
+ #game:not(.inside,.listening) #places svg{display:none}
+ #hint{letter-spacing:.02em;gap:.5em}
+}
+@media(max-aspect-ratio:4/5),(max-width:625px){
+ #game:not(.inside,.listening) #places{right:var(--safeRight);bottom:auto;top:calc(var(--top) + var(--size) + 2.25vh + min(11.8vw,5.8vh) + 1px);justify-content:space-between}
+ #places{gap:5px;font-size:14px}#places button{min-height:42px;padding:.42em .65em;gap:.23em}
+ #game:is(.inside,.listening) #places button{min-height:max(40px,var(--size));padding:.42em .65em}
+ #game.listening #places svg{display:none}
+ #woodName{letter-spacing:.07em;gap:.4em}
+ #woodName:before,#woodName:after{width:.84em}
+}
+@media(max-width:420px){#game:is(.inside,.listening) #places svg{display:none}#game.listening #vibrate{display:none}#woodName:before,#woodName:after{display:none}}
+@media(max-width:360px){nav{gap:4px}#places button{padding:.35em .56em}#game:not(.inside,.listening) #places svg{display:none}}
+@media(max-height:520px){#stick{width:89px}#places{bottom:2.2vh}#places button{min-height:37px;padding:.4em .65em}#moveHelp span{display:none}#map{top:calc(var(--top) + 45px)}#indoor{bottom:max(env(safe-area-inset-bottom),2.7vh)}#indoor #act{margin-bottom:2px}dialog p{font-size:13px;line-height:1.45}#total{margin-bottom:6px}#restTitle{margin-bottom:4px}}
+
+
+#game:not(.travel) #skipTrip,#game.travel :is(#count,#mark,#hint,#woodName,#yardCount,#indoor,#map,#hushTip),#game.travel #places button:not(#skipTrip){display:none}
+#game.travel #places{inset:auto var(--safeRight) var(--foot) auto}
+#game.travel nav{display:none}
+#map button:last-child{grid-column:1/-1}
+@media(max-height:340px){#map{grid-template-columns:repeat(3,1fr)}#map button{min-height:36px}}
+
+/* A six-spark strip by the rack. The notebook is built only on demand. */
+#game #journal{pointer-events:auto;position:absolute;top:calc(var(--top) + var(--size) + 4px);left:var(--safeLeft);display:flex;align-items:center;gap:7px;padding:0 7px;min-height:34px;border-radius:6px;letter-spacing:.1em;font-size:14px;color:#ffe6a4;background-color:#0d1f3bbd}
+#game:is(.inside,.listening,.travel) #journal{display:none}
+#pips{width:70px}
+#viewBook,#shutBook{padding:.55em 1.36em;color:#ffe7af;border-radius:6px;font-weight:bold;letter-spacing:.12em;margin-top:12px}
+#album{width:min(93vw,454px);padding:15px 20px 18px;max-height:min(94dvh,700px);background:#101e37;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#album,#album *{touch-action:pan-y}
+#album header,.register{display:flex;align-items:center;gap:12px}
+#album header{margin-bottom:10px}
+#albumTitle{margin:0;font-size:21px;letter-spacing:.14em}
+#skyCount,.register span{color:#afc6e1;font-size:13px;letter-spacing:.06em}
+#closeAlbum{margin-left:auto;background:transparent;border:0;box-shadow:none;font-size:25px;height:36px;width:36px;color:#c5dcee}
+#nightView{position:relative}
+#skyCard{width:100%;border:1px solid #6483ac}
+#skyName{position:absolute;bottom:6px;left:10px;color:#ffe8bc;text-shadow:1px 1px 3px #070c24;font-size:14px;letter-spacing:.15em}
+#swatches{display:flex;gap:5px;margin:9px 0;justify-content:space-between}
+#swatches button{height:35px;border-radius:4px;font-size:14px;flex:1}
+#swatches button:first-child{flex:1.54}
+#swatches button:nth-child(2){flex:2.16}
+#swatches button[aria-pressed=true]{color:#152747;background:#ffda83;border-color:#fff1af}
+#swatches button[disabled]{color:#7385a2;background:#11213a;border-color:#263958;cursor:default}
+#album p{font-size:14px;line-height:1.65;letter-spacing:.045em;text-align:left;text-wrap:pretty}
+#album #clue{text-align:center;color:#a8bdd8;font-size:13px}
+.register{justify-content:space-between;margin:12px 0 6px;padding-top:10px;border-top:1px solid #364563;font-size:15px;letter-spacing:.1em;color:#ffdf9d}
+#meals,#pets{display:flex;align-items:flex-end;margin-bottom:12px}
+#meals span,#pets span{display:flex;align-items:center;flex-direction:column;flex:1;font-size:13px;gap:2px}
+#meals canvas{width:min(13vw,59px)}
+#pets canvas{width:min(24vw,90px)}
+#album .unknown{color:#8298b7}
+.unknown canvas{filter:saturate(0) brightness(.78);opacity:.42}
+@media(max-width:600px),(max-aspect-ratio:4/5){
+ #game #journal{padding:0 3px;top:calc(var(--top) + var(--size));height:32px;min-height:32px;left:max(4px,env(safe-area-inset-left));border-color:transparent;box-shadow:none}
+ #journal span{font-size:11px;line-height:12px}#pips{width:min(13vw,70px)}
+ #game #journal{display:grid;justify-items:center;align-content:center;gap:2px;left:1vw}
+}
+@media(max-width:375px){#album{padding:10px 12px}#swatches{gap:3px}#swatches button{font-size:12px}#meals span{font-size:12px}}
+@media(max-height:520px) and (min-aspect-ratio:4/5){#game #journal{top:calc(var(--top) + var(--size) + 2px)}}
+
+@media(max-width:625px) and (min-aspect-ratio:4/5){
+ #game:not(.inside,.listening,.travel) #places{inset:auto var(--safeRight) max(2vh,env(safe-area-inset-bottom)) var(--safeLeft)}
+}
+@media(max-width:625px) and (max-aspect-ratio:4/5){#woodName{margin-top:9px}}
+@media(max-width:360px) and (max-aspect-ratio:4/5){#game #journal{min-height:30px;height:30px}}
