@@ -197,3 +197,66 @@ kbd{font:600 .96em Consolas,monospace;letter-spacing:.07em;padding:.25em .45em;b
 }
 @media(max-width:625px) and (max-aspect-ratio:4/5){#woodName{margin-top:9px}}
 @media(max-width:360px) and (max-aspect-ratio:4/5){#game #journal{min-height:30px;height:30px}}
+
+/* Woodwork. Keep the live game unobscured until the player opens the plans. */
+#game #count{pointer-events:auto;cursor:pointer}
+#count:focus-visible{outline:2px solid #ffda8f}
+#count #target{display:inline-block;margin-left:7px;font:600 clamp(13px,1.86vh,20px) "Microsoft YaHei UI",sans-serif;color:#ffe1a0;vertical-align:2px}
+#game #roomCraft{border:1px solid #ffc780a9;color:#ffe2aa;gap:.22em;align-self:center;min-height:44px;padding:8px 14px}
+#roomCraft:before{content:'◆';color:#ffa74f;font-size:.74em}
+#game #roomCraft{margin-left:auto;margin-right:10px}
+#game #bench{padding:18px;width:min(94vw,504px);max-height:95vh;max-height:95dvh;overflow:auto;scrollbar-width:thin;
+ background:linear-gradient(165deg,#3e2730,#241929 55%,#21192b);border:2px solid #996041;box-shadow:0 15px 55px #0c081a99,inset 0 0 0 3px #1f1423,inset 0 0 0 4px #c68a5366;
+ color:#ffedce;text-align:left}
+#bench,#bench *{touch-action:pan-y}
+#bench header,#bench footer,#bench #suppertime{display:flex;align-items:center;gap:10px}
+#bench header{margin:0 0 13px}
+#workTitle{font-size:21px;letter-spacing:.12em;color:#ffdf99;margin:0 0 3px}
+#houseRank{font-size:13px;color:#e7bea3}
+#balance{color:#ffe395;white-space:nowrap;margin-left:auto;font-size:15px}
+#game #bench button{background:#341f2c;color:#ffeac4;border:1px solid #875642;font-weight:600;border-radius:6px;box-shadow:inset 0 -3px #160f1f74}
+#game #bench button:hover:not(:disabled){border-color:#ffe697}
+#game #bench #closeCraft{font-size:25px;background:none;border:none;box-shadow:none;padding:2px 5px}
+#plans{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#game #plans button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 1px;
+ background:radial-gradient(ellipse at 50% 15%,#634131,#3e2530 75%);min-height:0}
+#plans canvas{height:clamp(33px,7vh,64px);width:78%;object-fit:contain;margin-bottom:2px}
+#plans b{font-size:15px;letter-spacing:.08em}
+#plans span,#suppertime span{color:#ffc47e;font-size:13px;letter-spacing:.02em}
+#plans .owned span{color:#a4d8be}
+#game #bench [aria-pressed=true]{background:radial-gradient(ellipse at 50% 20%,#754630,#58312c 85%);border-color:#ffd289;box-shadow:inset 0 0 0 1px #efb568,0 0 10px #f8a3441a}
+#game #bench #suppertime{width:100%;justify-content:space-between;padding:9px 12px;margin:9px 0 12px;font-size:15px;background-color:#20333c}
+#planInfo{min-height:66px}
+#planInfo b{font-size:16px;letter-spacing:.05em;color:#ffce85}
+#planInfo p{font-size:14px;color:#efcdb8;line-height:1.5;margin-top:3px}
+#bench footer button{flex:1;min-height:44px;padding:7px;font-size:16px}
+#game #bench #craftNow{background:#ffce86;color:#492522;box-shadow:inset 0 -4px #b96d42;border-color:#ffe6a4}
+#game #bench #craftNow:disabled{background:#42313b;border-color:#705045;color:#ddbcaa;box-shadow:none;cursor:default}
+@media(max-width:600px),(any-pointer:coarse){
+ #game #roomCraft{position:absolute;bottom:60px;right:0;margin:0;padding:5px 10px}
+ #game #count{gap:5px}#count #target{font-size:12px;margin-left:4px}
+ #game #bench{padding:14px}#plans{gap:5px}#plans b{font-size:14px}
+ #game #bench header{gap:3px}#houseRank{font-size:12px}#balance{font-size:13px}
+}
+@media(max-height:700px){
+ #game #bench{padding:12px}#plans canvas{height:30px}#plans{gap:4px}
+ #game #plans button{padding:5px 0;gap:0}#workTitle{font-size:18px}
+ #bench header{margin:0 0 6px}#planInfo{min-height:54px}#game #bench #suppertime{margin:5px 0;padding:7px 10px}
+}
+@media(max-height:490px) and (min-width:510px){
+ #game #bench{display:none;width:min(96vw,750px)}
+ #game #bench[open]{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:auto auto 1fr auto;column-gap:12px}
+ #plans{grid-column:1;grid-row:1/5}
+ #plans b,#planInfo p,#plans span,#game #bench #suppertime,#suppertime span,#balance{font-size:12px}
+ #game #bench #suppertime{gap:1px;padding:7px}
+ #game #bench header{gap:3px}#houseRank{font-size:11px}
+ #bench footer button{font-size:13px}
+}
+
+#nextRank{font-size:13px;color:#ffce8f;letter-spacing:.06em;text-align:center;background:#231729ba;padding:5px 0;margin:-4px 0 9px;border-radius:4px}
+@media(max-height:700px){#nextRank{margin:0 0 5px}}
+@media(max-height:490px) and (min-width:510px){
+ #game #bench[open]{grid-template-rows:auto auto auto 1fr auto}
+ #plans{grid-row:1/6}
+ #nextRank{font-size:12px;letter-spacing:0;margin:0}
+}

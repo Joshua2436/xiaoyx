@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#09132c">
 <title>雪夜劈柴</title>
-<link rel="stylesheet" href="./style.css?v=17">
+<link rel="stylesheet" href="./style.css?v=18">
 </head>
 <body>
 <main id="game" aria-label="雪夜劈柴小游戏" class="loading">
@@ -17,7 +17,7 @@
 </div>
 <canvas width="133" height="24" id="mark" aria-label="雪夜劈柴"></canvas>
 <div id="woodName" aria-live="polite"></div>
-<div id="count" role="status" aria-label="当前柴架">
+<div id="count" role="button" aria-haspopup="dialog" tabindex="0" title="布置木屋 (C)" aria-label="当前柴架">
 <svg viewBox="0 0 30 26" shape-rendering="crispEdges" aria-hidden="true">
 <defs>
  <g id="logIcon">
@@ -31,7 +31,7 @@
 </defs>
 <use href="#logIcon" x="5" y="0"/><use href="#logIcon" x="0" y="9"/><use href="#logIcon" x="10" y="10"/>
 </svg>
-<div><div id="scoreline"><span id="amount">0</span><span id="divider">/</span><span id="target">24</span></div><div id="meter"><div id="fill"></div></div></div>
+<div><div id="scoreline"><span id="amount">0</span><span id="target">布置 ›</span></div><div id="meter"><div id="fill"></div></div></div>
 <div id="gain" aria-hidden="true"></div>
 </div>
 <button id="journal" type="button" title="查看星册 (J)" aria-haspopup="dialog"><span>星册</span><canvas id="pips" width="59" height="11"></canvas></button>
@@ -62,11 +62,21 @@
 <div id="indoor">
  <div id="stick" role="group" aria-label="拖动摇杆行走"><i></i></div>
  <div id="moveHelp"><kbd>W A S D</kbd> 移动<span>也可点想去的地方</span></div>
+ <button id="roomCraft" type="button" title="布置木屋 (C)" aria-haspopup="dialog">布置</button>
  <button type="button" id="act"><kbd>E</kbd><span>烤烤火</span></button>
 </div>
 <div id="hushTip">手指划过雪地，留下一笔</div>
 <div id="veil"></div>
 <div id="toast" role="status"></div>
+<dialog id="bench" aria-labelledby="workTitle">
+ <header><div><h2 id="workTitle">布置木屋</h2><span id="houseRank"></span></div>
+ <strong id="balance"></strong><button id="closeCraft" aria-label="合上木工册">×</button></header>
+ <div id="nextRank"></div>
+ <div id="plans" role="group" aria-label="家具图样"></div>
+ <button id="suppertime" type="button">围炉小聚<span></span></button>
+ <div id="planInfo" aria-live="polite"><b></b><p></p></div>
+ <footer><button id="inspectPiece">去看看</button><button id="craftNow"></button></footer>
+</dialog>
 <dialog id="album" aria-labelledby="albumTitle">
  <header><h2 id="albumTitle">雪夜星册</h2><span id="skyCount"></span><button id="closeAlbum" aria-label="合上星册">×</button></header>
  <div id="nightView"><canvas id="skyCard" width="320" height="96"></canvas><strong id="skyName"></strong></div>
@@ -81,7 +91,7 @@
 </dialog>
 <dialog id="rest" aria-labelledby="restTitle">
 <h2 id="restTitle">歇一会儿</h2><div id="total"></div>
-<p id="how">点边缘削薄片，轻点中间劈开<br>木块还立着，就能继续劈细<br>榆木疙瘩卡斧时，顺着裂缝补劈<br>长按或按住空格连续重劈<br>劈中年轮金星，攒 6 颗星火换夜空<br>轻点小动物、篝火或月亮试试</p>
+<p id="how">点边缘削薄片，轻点中间劈开<br>木块还立着，就能继续劈细<br>榆木疙瘩卡斧时，顺着裂缝补劈<br>长按或按住空格连续重劈<br>点左上角的柴，给木屋添家具<br>劈中年轮金星，攒 6 颗星火换夜空<br>轻点小动物、篝火或月亮试试</p>
 <div class="prefs"><label><input type="checkbox" id="musicPref">背景音乐</label><label><input type="checkbox" id="fxPref">互动音效</label></div>
 <small>两项都关闭，单听落雪和柴火声</small><br>
 <button type="button" id="viewBook">打开星册</button><br>
@@ -89,6 +99,6 @@
 <button id="replayIntro" type="button">重看开场</button>
 </dialog>
 </main>
-<script defer src="./game.js?v=17"></script>
+<script defer src="./game.js?v=18"></script>
 </body>
 </html>
