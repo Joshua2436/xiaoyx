@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#09132c">
 <title>雪夜劈柴</title>
-<link rel="stylesheet" href="./style.css?v=19">
+<link rel="stylesheet" href="./style.css?v=20">
 </head>
 <body>
 <main id="game" aria-label="雪夜劈柴小游戏" class="loading">
@@ -57,11 +57,14 @@
 <div id="map" hidden role="group" aria-label="走过去并互动">
  <button data-site="tea">喝热茶</button><button data-site="book">翻星图</button>
  <button data-site="cat">摸摸猫</button><button data-site="warm">烤烤火</button>
- <button data-site="wood">添把柴</button><button data-site="nap">睡一觉</button><button data-site="door">去院子</button><button data-site="visit">逛家园</button>
+ <button data-site="wood">添把柴</button><button data-site="nap">睡一觉</button><button data-site="door">回木墩</button><button data-site="visit">逛家园</button>
+</div>
+<div id="path" role="group" aria-label="步行到相邻的房间或院子">
+ <button id="west"></button><span id="here" aria-live="polite"></span><button id="east"></button>
 </div>
 <div id="indoor">
  <div id="stick" role="group" aria-label="拖动摇杆行走"><i></i></div>
- <div id="moveHelp"><kbd>W A S D</kbd> 移动<span>也可点想去的地方</span></div>
+ <div id="moveHelp"><kbd>W A S D</kbd> 移动<span>点路牌走过去，点家具互动</span></div>
  <button id="roomCraft" type="button" title="布置木屋 (C)" aria-haspopup="dialog">布置</button>
  <button type="button" id="act"><kbd>E</kbd><span>烤烤火</span></button>
 </div>
@@ -117,6 +120,6 @@
 <button id="replayIntro" type="button">重看开场</button>
 </dialog>
 </main>
-<script defer src="./game.js?v=19"></script>
+<script defer src="./game.js?v=20"></script>
 </body>
 </html>
