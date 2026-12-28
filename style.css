@@ -260,3 +260,115 @@ kbd{font:600 .96em Consolas,monospace;letter-spacing:.07em;padding:.25em .45em;b
  #plans{grid-row:1/6}
  #nextRank{font-size:12px;letter-spacing:0;margin:0}
 }
+
+/* The editor is a separate modal, never in the chopping HUD. */
+#nextRank{display:flex;align-items:center;justify-content:space-between;padding:0 0 0 7px}
+#game #bench #openEstate,#game #estate #expandLot{background:#22494c;border-color:#66988a;color:#d0ffdf;padding:7px 10px}
+#game #estate{width:min(96vw,1030px);max-height:96dvh;padding:15px;background:linear-gradient(135deg,#3b2430,#1d192c);color:#ffe5be;border:2px solid #aa7352;box-shadow:inset 0 0 0 3px #221623,inset 0 0 0 4px #8e5e4966;text-align:left;scrollbar-width:thin;overflow:auto}
+#estate::backdrop{background:#070917dd}
+#estate,#estate *{touch-action:pan-y}
+#estate [hidden]{display:none!important}
+#estate :is(header,#lotnav,#lotnote,#shopHead,#changeLot,#picked,#nameLot,#paintColors){display:flex;align-items:center;gap:6px}
+#estate header{padding-bottom:10px;border-bottom:1px solid #96654075;margin-bottom:12px}
+#estate strong{font-size:20px;letter-spacing:2px;margin-left:6px}
+#inStock{margin-left:auto;color:#ffdd94}
+#estate :is(button,select,input){font:600 14px "Microsoft YaHei UI",sans-serif;min-height:36px;padding:5px 10px;border-radius:6px;background:#3d2832;color:#ffebc6;border:1px solid #925f4e}
+#estate input{user-select:text;touch-action:auto}
+#estate :is(select,input){flex:1;min-width:0;background:#211827}
+#estate #leaveEstate{font-size:23px;line-height:1;border:0;background:none;box-shadow:none}
+#estate button:disabled{opacity:.65;cursor:default}
+#estate button:hover:not(:disabled){border-color:#ffc789}
+#homestead{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(286px,1fr);gap:16px}
+#vista,#furnish{min-width:0}
+#estate #blueprint{width:100%;height:auto;outline:1px solid #a06b50;box-shadow:0 0 0 4px #190f1e;touch-action:none;cursor:grab;margin:12px 0}
+#blueprint:focus-visible{outline:2px solid #ffcf72!important}
+#lotnote,#shopHead,#picked{justify-content:space-between}
+#lotnote,#pieceList{font-size:13px;color:#ffcf8d}
+#estate #stroll{background:#254147;color:#ceefdf;border-color:#63998a}
+#lotHelp{font-size:14px;color:#e7bfab;line-height:1.6;margin:6px 0}
+#goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0}
+#estate #goods button{display:flex;flex-direction:column;gap:3px;align-items:center;padding:6px 1px;font-size:13px;background:radial-gradient(ellipse at top,#674135,#34202c);white-space:nowrap}
+#goods canvas{height:clamp(34px,6.5vh,62px);width:87%;object-fit:contain}
+#goods small{font-size:12px;color:#ffd18b}
+#estate #goods button[aria-pressed=true]{border-color:#ffe28d;box-shadow:inset 0 0 0 1px #ffb454;background:#73412a}
+#picked{margin-bottom:9px;font-size:14px}
+#estate #paintColors button{border-radius:50%;padding:0;width:28px;min-height:28px;border:3px solid #24172b}
+#estate #paintColors [aria-pressed=true]{border-color:#fff2bc}
+#changeLot button{flex:1;padding:5px 3px}
+#estate #placePiece{background:#ffce87;color:#44222a;box-shadow:inset 0 -3px #bc7844;flex:1.6}
+#estate #salvage{color:#ffcfaa}
+#estate.wander #furnish,#estate.wander #expandLot,#estate.wander #renameLot{display:none}
+#estate.wander #homestead{display:block}
+#estate.wander #vista{max-width:min(100%,118vh);margin:auto}
+#estate.wander #blueprint{cursor:pointer}
+@media(max-width:760px) and (orientation:portrait),(max-width:520px){
+ #game #estate{padding:11px;width:96vw}
+ #estate #homestead{display:block}
+ #estate strong{font-size:15px;letter-spacing:0;margin:0}
+ #estate header{margin-bottom:7px;padding-bottom:5px}
+ #estate #goods{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:5px 0}
+ #estate #goods button{gap:0;font-size:12px;padding:4px 0}
+ #estate #goods canvas{height:clamp(23px,4.5vh,41px)}
+ #estate :is(button,input,select){font-size:12px;padding:4px 6px;min-height:33px}
+ #estate :is(#lotnav,header){gap:4px}
+ #estate #blueprint{margin:8px 0}
+ #estate #lotHelp{font-size:12px;margin:3px 0;line-height:1.35}
+ #estate #lotnote{font-size:12px}
+ #estate #changeLot{position:sticky;bottom:0;background:#24192a}
+ #shopHead{font-size:14px}
+ #inStock{font-size:13px}
+}
+@media(max-height:540px) and (min-width:521px){
+ #game #estate{padding:9px;max-height:99dvh;width:min(99vw,160vh)}
+ #estate #homestead{grid-template-columns:minmax(0,1.4fr) minmax(230px,1fr);gap:10px}
+ #estate :is(button,input,select),#estate #goods button,#estate #goods small,#estate #lotHelp,#estate #lotnote,#estate #pieceList,#estate #shopHead,#estate #picked{font-size:11px;padding:2px 4px;min-height:25px;line-height:1.16}
+ #estate #goods{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:2px 0}
+ #estate #goods button{padding:1px 0;gap:0}
+ #estate #goods canvas{height:7vh}
+ #estate #goods small{min-height:0;padding:0}
+ #estate #blueprint{margin:6px 0}
+ #estate header{margin:0 0 4px;padding:0;font-size:12px}
+ #estate strong{font-size:14px}
+ #estate #picked,#estate #lotHelp{margin:0}
+ #estate #lotnav{gap:2px}
+ #estate #paintColors button{width:21px;min-height:21px}
+ #game #estate #expandLot,#game #bench #openEstate{padding:3px}
+ #estate.wander #vista{max-width:100vh}
+}
+@media(max-height:700px),(max-width:410px){
+ #game #bench #openEstate{padding:5px 4px}
+ #nextRank{letter-spacing:0;font-size:11px;padding-left:3px}
+ #game #bench #suppertime{margin:4px 0}
+}
+
+#game #map button:last-child{grid-column:auto;color:#ffe39d}
+#estate #pieceList{flex:none;max-width:60%;font-size:12px;padding:3px;min-height:28px}
+#estate #paintColors button{flex:none;box-shadow:none}
+#estate #lotHelp{overflow-wrap:anywhere}
+#estate #lotnote{gap:3px}#estate #stroll{white-space:nowrap}
+@media(max-height:710px) and (orientation:portrait),(max-height:380px){
+ #estate.editing #goods{display:none}
+ #estate.editing #picked{margin:8px 0}
+ #estate.editing #pieceList{min-height:23px}
+ #estate.editing #changeLot{position:static}
+}
+@media(max-height:360px) and (min-width:521px){
+ #estate #goods canvas{height:5.5vh}
+ #estate #lotHelp{margin:0;font-size:10px}
+ #estate #lotnote{padding:0}
+ #estate.wander #vista{max-width:86vh}
+}
+@media(max-width:550px) and (orientation:portrait){
+ #estate #goods button{min-height:52px}
+ #estate #paintColors button{width:32px;min-height:32px}
+ #estate #lotnav button{min-width:28px}
+}
+
+#estate #where{flex:1}
+#estate #pinLot{white-space:nowrap;color:#ffda94}
+#estate #lotnav button{white-space:nowrap}
+@media(orientation:portrait) and (max-height:710px){
+ #game #estate{margin-top:2dvh}
+ #estate #goods canvas{height:22px}
+ #estate #goods button{min-height:0}
+}

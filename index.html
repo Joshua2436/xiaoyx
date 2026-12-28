@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#09132c">
 <title>雪夜劈柴</title>
-<link rel="stylesheet" href="./style.css?v=18">
+<link rel="stylesheet" href="./style.css?v=19">
 </head>
 <body>
 <main id="game" aria-label="雪夜劈柴小游戏" class="loading">
@@ -57,7 +57,7 @@
 <div id="map" hidden role="group" aria-label="走过去并互动">
  <button data-site="tea">喝热茶</button><button data-site="book">翻星图</button>
  <button data-site="cat">摸摸猫</button><button data-site="warm">烤烤火</button>
- <button data-site="wood">添把柴</button><button data-site="nap">睡一觉</button><button data-site="door">去院子</button>
+ <button data-site="wood">添把柴</button><button data-site="nap">睡一觉</button><button data-site="door">去院子</button><button data-site="visit">逛家园</button>
 </div>
 <div id="indoor">
  <div id="stick" role="group" aria-label="拖动摇杆行走"><i></i></div>
@@ -71,11 +71,29 @@
 <dialog id="bench" aria-labelledby="workTitle">
  <header><div><h2 id="workTitle">布置木屋</h2><span id="houseRank"></span></div>
  <strong id="balance"></strong><button id="closeCraft" aria-label="合上木工册">×</button></header>
- <div id="nextRank"></div>
+ <div id="nextRank"><span id="rankHint"></span><button id="openEstate" title="我的家园 (G)">扩建与摆放 ›</button></div>
  <div id="plans" role="group" aria-label="家具图样"></div>
  <button id="suppertime" type="button">围炉小聚<span></span></button>
  <div id="planInfo" aria-live="polite"><b></b><p></p></div>
  <footer><button id="inspectPiece">去看看</button><button id="craftNow"></button></footer>
+</dialog>
+<dialog id="estate" aria-label="我的家园">
+ <header><button id="toPlans">‹ 木工册</button><strong>我的家园</strong><b id="inStock"></b><button id="leaveEstate" aria-label="离开家园">×</button></header>
+ <div id="homestead">
+  <section id="vista">
+   <div id="lotnav"><button id="prevLot" aria-label="上一处">‹</button><select id="lot" aria-label="我的房间和庭院"></select><button id="nextLot" aria-label="下一处">›</button><button id="renameLot">改名</button><button id="expandLot">＋ 扩建</button></div>
+   <form id="nameLot" hidden><input id="lotName" aria-label="新名字" maxlength="12" autocomplete="off"><button>保存名字</button><button id="cancelName" type="button">取消</button></form>
+   <canvas tabindex="0" id="blueprint" width="424" height="244" aria-label="布置预览，拖动物件或选好后点位置，方向键微调"></canvas>
+   <div id="lotnote"><span id="where"></span><button id="pinLot">设为前院</button><button id="stroll">散步 ›</button></div>
+   <div id="lotHelp" role="status"></div>
+  </section>
+  <section id="furnish">
+   <div id="shopHead"><b id="shelfTitle">添置家具</b><select id="pieceList" aria-label="已摆放的物件"></select></div>
+   <div id="goods"></div>
+   <div id="picked" hidden><b id="pieceTitle"></b><div id="paintColors"></div></div>
+   <div id="changeLot"><button id="abortPiece">取消</button><button id="salvage">回收</button><button id="placePiece"></button></div>
+  </section>
+ </div>
 </dialog>
 <dialog id="album" aria-labelledby="albumTitle">
  <header><h2 id="albumTitle">雪夜星册</h2><span id="skyCount"></span><button id="closeAlbum" aria-label="合上星册">×</button></header>
@@ -99,6 +117,6 @@
 <button id="replayIntro" type="button">重看开场</button>
 </dialog>
 </main>
-<script defer src="./game.js?v=18"></script>
+<script defer src="./game.js?v=19"></script>
 </body>
 </html>
